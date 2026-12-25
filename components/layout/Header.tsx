@@ -10,7 +10,7 @@ export default function Header() {
         <h1>Codebase Assistant</h1>
       </div>
 
-      <button className="bg-panel p-1 rounded-md ring ring-muted cursor-pointer">
+      <button className="bg-panel p-1 rounded-md ring ring-line cursor-pointer">
         <Menu />
       </button>
     </header>
