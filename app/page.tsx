@@ -6,26 +6,36 @@ import { questionArr } from "@/data/questions";
 
 export default function Home() {
   return (
-    <div className="h-dvh flex flex-col gap-4">
+    <div className="min-h-dvh flex flex-col gap-4 lg:h-dvh lg:items-center lg:justify-center">
       <Header />
-      <Hero />
 
-      <section className="flex-1 px-4 space-y-4">
-        <p className="text-muted">TRY ASKING</p>
+      <main className="flex-1 flex flex-col w-full lg:flex-none lg:max-w-4xl">
+        <Hero />
 
-        <ul className="space-y-4">
-          {questionArr.map((question) => (
-            <QuestionCard key={question.question} question={question} />
-          ))}
-        </ul>
-      </section>
+        <section className="lg:hidden flex-1 px-4 space-y-4">
+          <p className="text-muted">TRY ASKING</p>
 
-      <div className="space-y-2 shrink-0 p-4">
-        <QuestionForm />
-        <p className="text-sm text-center text-muted">
-          AI answers can be wrong. Check the linked lines.
-        </p>
-      </div>
+          <ul className="space-y-4">
+            {questionArr.map((question) => (
+              <QuestionCard key={question.question} question={question} />
+            ))}
+          </ul>
+        </section>
+
+        <div className="mt-auto space-y-2 lg:mt-0 lg:space-y-6 p-4 w-full">
+          <QuestionForm />
+
+          <ul className="hidden lg:grid lg:grid-cols-2 w-full gap-4">
+            {questionArr.map((question) => (
+              <QuestionCard key={question.question} question={question} />
+            ))}
+          </ul>
+
+          <p className="text-sm text-center text-muted">
+            AI answers can be wrong. Check the linked lines.
+          </p>
+        </div>
+      </main>
     </div>
   );
 }

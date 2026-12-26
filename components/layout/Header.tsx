@@ -7,7 +7,7 @@ export default function Header() {
   const toggleSidebar = useSidebarStore((state) => state.toggleSidebar);
 
   return (
-    <header className="flex items-center justify-between gap-2 p-4 border-b border-b-faint">
+    <header className="md:hidden flex items-center justify-between gap-2 p-4 border-b border-b-line">
       <div className="flex items-center gap-2">
         <div className="bg-amber w-fit text-amber-ink p-1 rounded-md">
           <CodeXml size={20} />

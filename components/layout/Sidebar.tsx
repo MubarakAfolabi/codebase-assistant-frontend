@@ -39,7 +39,6 @@ export default function Sidebar() {
         <button
           type="button"
           onClick={() => {
-            // reset();
             closeSidebar();
           }}
           className="bg-panel flex items-center justify-center gap-1 ring ring-line w-full p-3 rounded-lg cursor-pointer font-semibold"

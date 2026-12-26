@@ -12,7 +12,7 @@ export default function QuestionForm() {
 
   return (
     <form
-      className="flex gap-2 bg-panel ring-2 ring-line rounded-2xl p-3 w-full max-w-3xl mx-auto"
+      className="flex gap-2 bg-panel ring-2 ring-line rounded-2xl p-3 w-full"
       onSubmit={onSubmit}
     >
       <label htmlFor="question" className="sr-only">

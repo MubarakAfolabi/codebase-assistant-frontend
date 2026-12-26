@@ -1,7 +1,7 @@
 export default function Hero() {
   return (
     <section className="p-4 space-y-6">
-      <h2 className="flex flex-col font-display text-5xl font-semibold">
+      <h2 className="flex flex-col font-display text-5xl lg:text-6xl font-semibold">
         Ask the code.
         <span className="text-amber">Get the lines.</span>
       </h2>
