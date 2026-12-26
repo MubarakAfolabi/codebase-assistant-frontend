@@ -2,10 +2,15 @@
 
 import { useSidebarStore } from "@/store/useSidebarStore";
 import { CodeXml, Plus } from "lucide-react";
+import { useChatStore } from "@/store/useChatStore";
+import RepoList from "@/components/repos/RepoList";
+import { useReposStore } from "@/store/useReposStore";
 
 export default function Sidebar() {
   const isOpen = useSidebarStore((state) => state.isOpen);
   const closeSidebar = useSidebarStore((state) => state.closeSidebar);
+  const clearChat = useChatStore((state) => state.clear);
+  const openDialog = useReposStore((state) => state.openDialog);
 
   return (
     <aside
@@ -39,6 +44,7 @@ export default function Sidebar() {
         <button
           type="button"
           onClick={() => {
+            clearChat();
             closeSidebar();
           }}
           className="bg-panel flex items-center justify-center gap-1 ring ring-line w-full p-3 rounded-lg cursor-pointer font-semibold"
@@ -50,13 +56,18 @@ export default function Sidebar() {
         </button>
 
         <div className="min-h-0 overflow-y-auto">
-          <div className="text-muted text-sm font-semibold">
-            NO REPOSITORIES INDEXED
-          </div>
+          <RepoList />
         </div>
 
         <div className="space-y-2 mt-auto">
-          <button className="flex items-center justify-center gap-1 border-2 border-line border-dotted w-full p-3 rounded-lg cursor-pointer font-semibold">
+          <button
+            type="button"
+            onClick={() => {
+              closeSidebar();
+              openDialog();
+            }}
+            className="flex items-center justify-center gap-1 border-2 border-line border-dotted w-full p-3 rounded-lg cursor-pointer font-semibold"
+          >
             <div className="text-amber">
               <Plus size={20} />
             </div>

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/layout/Sidebar";
+import RepoSync from "@/components/repos/RepoSync";
+import AddRepoDialog from "@/components/repos/AddRepoDialog";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -40,6 +42,8 @@ export default function RootLayout({
           <Sidebar />
           <main className="flex-1 min-w-0">{children}</main>
         </div>
+        <RepoSync />
+        <AddRepoDialog />
       </body>
     </html>
   );
