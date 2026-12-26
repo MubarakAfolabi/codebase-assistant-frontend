@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Github, X } from "lucide-react";
+import { Check, Link2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useReposStore } from "@/store/useReposStore";
 
@@ -83,7 +83,7 @@ function DialogBody() {
               error ? "ring-amber-line" : "ring-line"
             }`}
           >
-            {/* <Github size={20} className="shrink-0 text-muted" /> */}
+            <Link2 size={20} className="shrink-0 text-muted" />
             <input
               id="repo-url"
               autoFocus
