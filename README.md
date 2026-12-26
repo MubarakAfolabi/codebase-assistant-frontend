@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Codebase Assistant: frontend
 
-## Getting Started
+The web app for [Codebase Assistant](ADD-LINK-HERE-backend-repo): ask plain-English questions about a GitHub repository and get answers that point to the exact files and lines they came from.
 
-First, run the development server:
+**Live demo:** ADD-LINK-HERE · **API:** ADD-LINK-HERE-backend-repo
+
+## What it does
+
+- Pick an indexed repository, or **paste a public GitHub link** to add your own. It's private to your browser and deleted after 24 hours.
+- Watch indexing progress while the repository is read.
+- Ask a question and get an answer with numbered sources. Each source shows the file, line range and code excerpt, with a link to the lines on GitHub.
+- Refusals are part of the design: **Not sure** when the code doesn't answer the question, and **Couldn't verify** when an answer named code that wasn't in what was retrieved.
+- Works on phones: the sidebar becomes a menu and the repository name sits in the header.
+
+## Built with
+
+Next.js (App Router), React, TypeScript, Tailwind CSS v4, Zustand for state, and lucide-react for icons. Fonts are Inter, JetBrains Mono and Space Grotesk through `next/font`. Colours and fonts are CSS variables in `app/globals.css`.
+
+## Run it
+
+You need the API from the backend repository running first.
 
 ```bash
+npm install
+echo "NEXT_PUBLIC_API_URL=http://localhost:4000" > .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Set `NEXT_PUBLIC_API_URL` to wherever the API runs. The API's `ALLOWED_ORIGIN` must be this app's address.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it's organised
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/               layout, page, global styles
+components/chat/   answer text, source cards, the answer states
+components/home/   start screen, question box, indexing progress
+components/layout/ header and sidebar
+components/repos/  repository list, add-a-repo dialog, background refresh
+store/             Zustand stores (repositories, chat, sidebar)
+lib/api.ts         the only place that talks to the API
+```
 
-## Learn More
+Added repositories are tied to a random id the app keeps in this browser's local storage and sends as `X-Session-Id`. It is not a login.
 
-To learn more about Next.js, take a look at the following resources:
+## Limits
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Answers are written by an AI model from the code it retrieves and can be wrong. Check the linked lines.
+- Added repositories must be public, and large ones are rejected (about 300 chunks of code).
+- Answers arrive all at once; they don't stream.
+- The example questions on the start screen are written for the sample app.
