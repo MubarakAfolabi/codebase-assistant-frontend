@@ -22,7 +22,7 @@ export default function QuestionForm() {
 
   return (
     <form
-      className="flex gap-2 bg-panel ring-2 ring-line rounded-2xl p-3 w-full"
+      className="flex gap-2 bg-panel ring-2 ring-line focus-within:ring-amber rounded-2xl p-3 w-full"
       onSubmit={onSubmit}
     >
       <label htmlFor="question" className="sr-only">
@@ -32,7 +32,9 @@ export default function QuestionForm() {
         id="question"
         name="question"
         type="text"
-        placeholder={ready ? "Ask about this repo" : "Choose a ready repository first"}
+        placeholder={
+          ready ? "Ask about this repo" : "Choose a ready repository first"
+        }
         disabled={!ready}
         maxLength={500}
         autoComplete="off"
