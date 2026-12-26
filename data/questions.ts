@@ -1,18 +1,18 @@
 export const questionArr = [
   {
-    category: "Pricing rules",
-    question: "When is shipping free?",
+    category: "Overview",
+    question: "What does this project do?",
   },
   {
-    category: "Authentication",
-    question: "How does login work?",
+    category: "Setup",
+    question: "How do I run this project locally?",
   },
   {
-    category: "Orders and stock",
-    question: "What happens at checkout?",
+    category: "Structure",
+    question: "Where does the app start?",
   },
   {
-    category: "Server setup",
-    question: "Which routes need a login",
+    category: "Configuration",
+    question: "Which environment variables does it use?",
   },
 ];
