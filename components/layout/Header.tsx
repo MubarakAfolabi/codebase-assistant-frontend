@@ -15,13 +15,13 @@ export default function Header() {
     <header
       className={`${name ? "" : "md:hidden"} flex items-center justify-between gap-8 p-4 border-b border-b-line`}
     >
-      <div className="flex-1 flex items-center gap-2">
-        <div className="md:hidden bg-amber w-fit text-amber-ink p-1 rounded-md">
+      <div className="min-w-0 flex-1 flex items-center gap-2">
+        <div className="md:hidden shrink-0 bg-amber w-fit text-amber-ink p-1 rounded-md">
           <CodeXml size={20} />
         </div>
         {name ? (
-          <div className="min-w-0 flex-1 flex items-center justify-between bg-panel md:bg-transparent font-mono p-1 ring md:ring-0 ring-line rounded-md truncate">
-            {name}
+          <div className="min-w-0 flex-1 bg-panel md:bg-transparent font-mono p-1 ring md:ring-0 ring-line rounded-md">
+            <span className="block truncate">{name}</span>
           </div>
         ) : (
           <h1>Codebase Assistant</h1>
