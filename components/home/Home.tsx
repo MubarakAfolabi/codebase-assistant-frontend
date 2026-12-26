@@ -26,7 +26,7 @@ export default function Home() {
 
   if (thread.length > 0) {
     return (
-      <div className="flex min-h-dvh flex-col md:h-dvh">
+      <div className="flex min-h-0 flex-1 flex-col">
         <div className="min-h-0 flex-1 overflow-y-auto">
           <ul className="mx-auto w-full max-w-3xl space-y-8 p-4 lg:py-8">
             {thread.map((turn) => (
@@ -46,10 +46,9 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-dvh flex flex-col gap-4 lg:h-dvh lg:items-center lg:justify-center">
-      <main className="flex-1 flex flex-col w-full lg:flex-none lg:max-w-4xl">
+    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+      <main className="flex w-full flex-1 flex-col lg:max-w-4xl lg:flex-none lg:m-auto">
         <Hero />
-        <RepoStatus />
 
         <section className="lg:hidden flex-1 px-4 space-y-4">
           <p className="text-muted">TRY ASKING</p>
@@ -61,6 +60,7 @@ export default function Home() {
         </section>
 
         <div className="mt-auto space-y-2 lg:mt-0 lg:space-y-6 p-4 w-full">
+          <RepoStatus />
           <QuestionForm />
 
           <ul className="hidden lg:grid lg:grid-cols-2 w-full gap-4">

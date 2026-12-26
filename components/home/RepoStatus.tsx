@@ -16,7 +16,7 @@ export default function RepoStatus() {
     return (
       <div
         role="alert"
-        className="mx-4 space-y-3 rounded-xl bg-amber-soft p-4 ring ring-amber-line"
+        className="space-y-3 rounded-xl bg-amber-soft p-4 ring ring-amber-line"
       >
         <p className="flex items-center gap-2 font-semibold text-amber">
           <AlertTriangle size={18} /> Couldn&apos;t index {repo.slug}
@@ -52,7 +52,7 @@ export default function RepoStatus() {
 
   return (
     <div
-      className="mx-4 space-y-3 rounded-xl bg-panel p-4 ring ring-line"
+      className="space-y-3 rounded-xl bg-panel p-4 ring ring-line"
       aria-live="polite"
     >
       <p className="font-semibold">

@@ -3,7 +3,7 @@ import Header from "@/components/layout/Header";
 
 export default function Page() {
   return (
-    <div>
+    <div className="flex h-dvh flex-col">
       <Header />
       <Home />
     </div>
