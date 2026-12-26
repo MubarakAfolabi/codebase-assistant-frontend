@@ -1,6 +1,11 @@
+"use client";
+
+import { useSidebarStore } from "@/store/useSidebarStore";
 import { CodeXml, Menu } from "lucide-react";
 
 export default function Header() {
+  const toggleSidebar = useSidebarStore((state) => state.toggleSidebar);
+
   return (
     <header className="flex items-center justify-between gap-2 p-4 border-b border-b-faint">
       <div className="flex items-center gap-2">
@@ -10,7 +15,10 @@ export default function Header() {
         <h1>Codebase Assistant</h1>
       </div>
 
-      <button className="bg-panel p-1 rounded-md ring ring-line cursor-pointer">
+      <button
+        className="bg-panel p-1 rounded-md ring ring-line cursor-pointer"
+        onClick={toggleSidebar}
+      >
         <Menu />
       </button>
     </header>
