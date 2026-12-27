@@ -2,7 +2,7 @@
 
 The web app for [Codebase Assistant](ADD-LINK-HERE-backend-repo): ask plain-English questions about a GitHub repository and get answers that point to the exact files and lines they came from.
 
-**Live demo:** ADD-LINK-HERE · **API:** ADD-LINK-HERE-backend-repo
+**Live demo:** https://codebase-assistant-frontend-pied.vercel.app/ · **API:** https://github.com/MubarakAfolabi/codebase-assistant
 
 ## What it does
 
