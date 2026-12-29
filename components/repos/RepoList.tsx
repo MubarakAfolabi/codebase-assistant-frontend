@@ -101,6 +101,11 @@ export default function RepoList() {
   return (
     <div className="space-y-5">
       <Group
+        title="REPOSITORIES"
+        repos={repos.filter((r) => !r.mine)}
+        currentSlug={current?.slug}
+      />
+      <Group
         title="ADDED BY YOU · DELETED IN 24H"
         repos={repos.filter((r) => r.mine)}
         currentSlug={current?.slug}
